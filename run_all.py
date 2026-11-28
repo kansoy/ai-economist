@@ -41,6 +41,17 @@ def verify_outputs():
     assert main_res["run_1"]["cohorts"]["all"]["equal_length"]["change"] == 21.4
     assert main_res["run_2"]["cohorts"]["all"]["equal_length"]["paragraphs"] == 135
     assert main_res["run_2"]["cohorts"]["all"]["equal_length"]["change"] == 19.3
+    assert main_res["run_1"]["cohorts"]["non_pilot_93"]["paragraphs"] == 93
+    assert main_res["run_1"]["cohorts"]["non_pilot_93"]["papers"] == 57
+    assert main_res["run_1"]["cohorts"]["non_pilot_93"]["judges"]["both"]["change"] == 20.2
+    assert main_res["run_1"]["cohorts"]["non_pilot_93"]["judges"]["gpt-6.1-sol"]["change"] == 28.5
+    assert main_res["run_1"]["cohorts"]["non_pilot_93"]["judges"]["claude-opus-5-5"]["change"] == 11.8
+    assert main_res["run_2"]["cohorts"]["non_pilot_93"]["judges"]["both"]["change"] == 21.5
+    assert main_res["run_2"]["cohorts"]["non_pilot_93"]["judges"]["gpt-6.1-sol"]["change"] == 29.6
+    assert main_res["run_2"]["cohorts"]["non_pilot_93"]["judges"]["claude-opus-5-5"]["change"] == 13.4
+    assert main_res["run_1"]["cohorts"]["dedup_190"]["paragraphs"] == 190
+    assert main_res["run_1"]["cohorts"]["dedup_190"]["judges"]["both"]["change"] == 21.2
+    assert main_res["run_2"]["cohorts"]["dedup_190"]["judges"]["both"]["change"] == 20.9
     assert all(main_res["run_1"]["rules"].values())
     assert all(main_res["run_2"]["rules"].values())
 

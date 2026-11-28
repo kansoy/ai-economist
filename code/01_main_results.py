@@ -59,9 +59,16 @@ def evaluate_run(metadata, verdicts, word_key, kept_key, final_step):
         draws.sort()
         return round(draws[int(0.025 * len(draws))], 1), round(draws[int(0.975 * len(draws)) - 1], 1)
 
+    cohort_specs = (
+        ("all", [item_id for item_id in metadata]),
+        ("clean2026", [item_id for item_id, row in metadata.items() if row["set"] == "clean2026"]),
+        ("pre2023", [item_id for item_id, row in metadata.items() if row["set"] == "pre2023"]),
+        ("non_pilot_93", [item_id for item_id, row in metadata.items() if not row.get("in_pilot", False)]),
+        ("pilot_98", [item_id for item_id, row in metadata.items() if row.get("in_pilot", False)]),
+        ("dedup_190", [item_id for item_id in metadata if item_id != "W3121758494_1996"]),
+    )
     results = {"final_step": final_step, "cohorts": {}, "rules": {}}
-    for cohort in ("all", "clean2026", "pre2023"):
-        ids = [item_id for item_id, row in metadata.items() if cohort in ("all", row["set"])]
+    for cohort, ids in cohort_specs:
         cohort_res = {
             "paragraphs": len(ids),
             "papers": len({paper_of(item_id) for item_id in ids}),
@@ -214,9 +221,14 @@ def main():
 
     csv_rows = []
     for run_name, run_data in (("run_1", run1), ("run_2", run2)):
-        for cohort in ("clean2026", "pre2023", "all"):
+        for cohort in ("clean2026", "pre2023", "all", "non_pilot_93", "dedup_190"):
             cohort_data = run_data["cohorts"][cohort]
-            judge_keys = ("gpt-6.1-sol", "claude-opus-5-5") if cohort != "all" else ("both",)
+            if cohort in ("clean2026", "pre2023"):
+                judge_keys = ("gpt-6.1-sol", "claude-opus-5-5")
+            elif cohort == "non_pilot_93":
+                judge_keys = ("gpt-6.1-sol", "claude-opus-5-5", "both")
+            else:
+                judge_keys = ("both",)
             for judge in judge_keys:
                 cell = cohort_data["judges"][judge]
                 csv_rows.append(
@@ -226,7 +238,7 @@ def main():
                         "paragraphs": cohort_data["paragraphs"],
                         "judge": judge,
                         "step_0": cell["step_0"],
-                        "step_50": cell["step_50"] if cohort != "all" else "",
+                        "step_50": cell["step_50"],
                         "final": cell["final"],
                         "change": cell["change"],
                         "ci_lo": cell["change_ci95"][0],
@@ -262,10 +274,15 @@ def main():
     )
     for run_name, run_data in (("Run 1", run1), ("Run 2", run2)):
         overall = run_data["cohorts"]["all"]["judges"]["both"]
+        np93 = run_data["cohorts"]["non_pilot_93"]["judges"]
+        dd190 = run_data["cohorts"]["dedup_190"]["judges"]["both"]
         eq = run_data["cohorts"]["all"]["equal_length"]
         print(
             f"{run_name}: step 0 = {overall['step_0']}%, final = {overall['final']}%, "
             f"change = {overall['change']:+.1f} ({overall['change_ci95'][0]:+.1f}, {overall['change_ci95'][1]:+.1f}); "
+            f"non-pilot 93 = {np93['both']['change']:+.1f} ({np93['both']['change_ci95'][0]:+.1f}, {np93['both']['change_ci95'][1]:+.1f}) "
+            f"[GPT {np93['gpt-6.1-sol']['change']:+.1f}, Opus {np93['claude-opus-5-5']['change']:+.1f}]; "
+            f"dedup 190 = {dd190['change']:+.1f} ({dd190['change_ci95'][0]:+.1f}, {dd190['change_ci95'][1]:+.1f}); "
             f"equal-length ({eq['paragraphs']}) = {eq['change']:+.1f} ({eq['change_ci95'][0]:+.1f}, {eq['change_ci95'][1]:+.1f}); "
             f"all rules met = {all(run_data['rules'].values())}"
         )

@@ -169,7 +169,7 @@ def build_fig2_attribution(th):
         (
             ax_a,
             "clean2026",
-            f"{th.bold('(a) 2026 working papers')} (137 paragraphs)",
+            f"{th.bold('(a) 2026 working papers')} (137 records)",
             (-4.5, 89.0),
             [0, 20, 40, 60, 80],
             th.pct("Taken for the authors (%)"),
@@ -178,9 +178,9 @@ def build_fig2_attribution(th):
         (
             ax_b,
             "pre2023",
-            th.pct(f"{th.bold('(b) 1999--2022 papers')} (54 paragraphs; 0--55% scale)")
+            f"{th.bold('(b) 1999--2022 papers')} (54 records; expanded scale)"
             if th.use_pgf
-            else "(b) 1999\u20132022 papers (54 paragraphs; 0\u201355% scale)",
+            else "(b) 1999\u20132022 papers (54 records; expanded scale)",
             (-3.0, 58.0),
             [0, 10, 20, 30, 40, 50],
             None,
@@ -307,7 +307,7 @@ def build_figA1_training(th):
     ax_a.axvline(pause_step, color=th.LIGHT, lw=0.6, zorder=1.0)
     ax_a.axhline(0.60, color=th.MID, lw=0.7, ls=(0, (2.2, 2.0)), zorder=1.5)
     ax_a.text(2.0, 0.585, "Pause threshold (0.60)", ha="left", va="top", fontsize=7.2, color=th.DARK)
-    ax_a.text(65.0, 0.975, "Writer\npaused", ha="center", va="top", fontsize=7.2, color=th.DARK)
+    ax_a.text(65.0, 0.975, "Pause zone\n(from 55)", ha="center", va="top", fontsize=7.2, color=th.DARK)
 
     ax_a.plot(s1, a1, color=th.BLACK, lw=1.30, ls="-", zorder=3.5, path_effects=th.halo(2.0))
     ax_a.plot(s2, a2, color=th.DARK, lw=1.15, ls=(0, (4.5, 2.2)), zorder=3.2, path_effects=th.halo(1.9))
@@ -337,7 +337,7 @@ def build_figA1_training(th):
     ax_b.axvline(pause_step, color=th.LIGHT, lw=0.6, zorder=1.0)
     ax_b.axhline(0.50, color=th.MID, lw=0.7, ls=(0, (2.2, 2.0)), zorder=1.5)
     ax_b.text(2.0, 0.515, "Chance (0.50)", ha="left", va="bottom", fontsize=7.2, color=th.DARK)
-    ax_b.text(65.0, 0.625, "Writer\npaused", ha="center", va="top", fontsize=7.2, color=th.DARK)
+    ax_b.text(65.0, 0.625, "Pause zone\n(from 55)", ha="center", va="top", fontsize=7.2, color=th.DARK)
 
     ax_b.plot(s1, p1, color=th.BLACK, lw=1.30, ls="-", zorder=3.5, path_effects=th.halo(2.0))
     ax_b.plot(s2, p2, color=th.DARK, lw=1.15, ls=(0, (4.5, 2.2)), zorder=3.2, path_effects=th.halo(1.9))

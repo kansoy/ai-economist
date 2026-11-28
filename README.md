@@ -1,20 +1,20 @@
 # Can a Language Model Write Like an Economist? — Replication Package
 
 [![Verify Replication](https://github.com/kansoy/ai-economist/actions/workflows/replicate.yml/badge.svg)](https://github.com/kansoy/ai-economist/actions/workflows/replicate.yml)
-[![Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF%20(20%20pp)-111111)](https://fatih.ai/ai_economist.pdf)
-[![Release](https://img.shields.io/badge/Release-v2026.11.24-4A4A4A)](https://github.com/kansoy/ai-economist/releases/tag/v2026.11.24)
+[![Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF%20(26%20pp)-111111)](https://fatih.ai/ai_economist.pdf)
+[![Release](https://img.shields.io/badge/Release-v2026.11.28-4A4A4A)](https://github.com/kansoy/ai-economist/releases/tag/v2026.11.28)
 [![License: MIT](https://img.shields.io/badge/License-MIT-828282)](LICENSE)
 
-Replication code, training and evaluation scripts, and anonymised evaluation data for *Can a Language Model Write Like an Economist?* (Fatih Kansoy, University of Oxford, November 2026; revised 20-page working paper, 24 November 2026).
+Replication code, training and evaluation scripts, and anonymised evaluation data for *Can a Language Model Write Like an Economist?* (Fatih Kansoy, University of Oxford, November 2026; revised 26-page working paper, 28 November 2026).
 
-- **Working Paper (20 pages):** [fatih.ai/ai_economist.pdf](https://fatih.ai/ai_economist.pdf) · [GitHub Release `v2026.11.24`](https://github.com/kansoy/ai-economist/releases/tag/v2026.11.24)
+- **Working Paper (26 pages):** [fatih.ai/ai_economist.pdf](https://fatih.ai/ai_economist.pdf) · [SSRN `7756684`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7756684)
 - **Research Summary:** [fatih.ai/research/ai_economist/](https://fatih.ai/research/ai_economist/)
 - **Project Page:** [fatih.ai/projects/ai-economist/](https://fatih.ai/projects/ai-economist/)
 - **Release Note:** [fatih.ai/news/2026-11-19-ai-economist/](https://fatih.ai/news/2026-11-19-ai-economist/)
 
 ## Abstract
 
-In most comparisons against economists' prose, outside judges told them apart even with detailed rules and examples. On one rented GPU we fine-tuned an open model without explicit rules on 5,267 pairs of drafts and pre-2023 authors' paragraphs, then trained it against a co-trained judge providing a length-adjusted authorship reward. This adversarial training improved performance by 21.1 and 20.8 percentage points on 191 records in two runs, with similar gains among paragraphs within 5 per cent of supervised revision length. For 2026 working papers, GPT-6.1 Sol chose the final revisions 70.8 and 68.2 per cent of the time (both higher than chance) while Claude Opus 5.5 chose them 55.8 and 54.4 per cent of the time (well ahead of raw drafts and the guided model). Humans facing trained writers picked out authors' prose 41.0 per cent of the time (pooled) versus 61.8 per cent for raw drafts. Blind annotators judged the trained writers to alter claims more often than the guided model, so authors have to check the meaning.
+In a blind comparison GPT-6.1 Sol identified economists' paragraphs in 119 of 120 showings against guided revisions by Claude Opus 5.5, which had been given a writing guide and examples. Smooth writing does not mask the machine. We fine-tune an open 31B model on one GPU on 5,267 pre-2023 draft-author pairs without written style rules, and train it adversarially against a co-trained judge using a length-adjusted reward. Across two Stage 2 runs on 191 records this improves outside authorship attribution above supervised fine-tuning by 21.1 and 20.8 percentage points with matching gains on the 93 non-pilot records and length-restricted subsets. Final revisions pass as the authors' own text on 2026 working papers in 70.8 and 68.2 per cent of showings under GPT-6.1 Sol and 55.8 and 54.4 per cent under Claude Opus 5.5 as judge (with confidence intervals overlapping chance) while no version exceeds 50 per cent on pre-2023 papers. Blind annotators also flag major content changes more frequently for trained writers than for guided Opus so authors must verify that revisions preserve meaning.
 
 ## Headline Results
 
@@ -30,7 +30,8 @@ All estimates below are reproduced verbatim by `python3 run_all.py` from `data/`
 | Adversarial 31B writer, Final (Run 1) — 2026 papers | **70.8%** | **55.8%** | 31.5% / 25.9% on 1999–2022 |
 | Adversarial 31B writer, Final (Run 2) — 2026 papers | **68.2%** | **54.4%** | 25.9% / 25.0% on 1999–2022 |
 | Pooled adversarial gain (all 191 records, both judges) | **+21.1 pp** (Run 1) | **+20.8 pp** (Run 2) | 95% CIs `(15.4, 26.6)` and `(15.6, 26.0)`; 5/5 rules met |
-| Equal-length subset (within 5% of Step 0 revision length) | **+21.4 pp** (`n = 124`) | **+19.3 pp** (`n = 135`) | 95% CIs `(14.8, 28.1)` and `(13.4, 25.2)` |
+| Unseen non-pilot records (`N = 93`, 57 papers) | **+20.2 pp** (Run 1) | **+21.5 pp** (Run 2) | 95% CIs `(13.4, 27.1)` and `(14.6, 28.7)`; dedup `190`: `+21.2` / `+20.9` |
+| Equal-length subset (log-length within 5% of Step 0) | **+21.4 pp** (`n = 124`) | **+19.3 pp** (`n = 135`) | 95% CIs `(14.8, 28.1)` and `(13.4, 25.2)` |
 | Fidelity-adjusted Run 1 gain (major flag = failure) | **+14.1 pp** | **+19.1 pp** | 95% CIs `(8.7, 20.1)` and `(13.0, 25.3)` |
 | Human reading test (23 readers, 95 answers, pooled) | 41.0% vs. trained | 61.8% vs. raw draft | Difference `20.8 pp`, 95% CI `(6.9, 35.1)` |
 

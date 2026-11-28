@@ -3,12 +3,13 @@
 All files in `data/` are UTF-8 JSON Lines (`.jsonl`) records containing no third-party manuscript text, no personal identifiers, and no IP addresses.
 
 ## `test_metadata.jsonl` (191 rows)
-Structural metadata for the 191 test records (137 paragraphs from 59 working papers dated 2026; 54 records representing 53 distinct paragraphs from 53 papers dated 1999–2022).
+Structural metadata for the 191 test records (137 paragraphs from 59 working papers dated 2026; 54 records representing 53 distinct paragraphs from 53 papers dated 1999–2022, where `W3121758494_1996` duplicates `W2787075150_1775` under paper cluster `W2787075150`, giving 190 distinct paragraphs across 112 papers).
 - `id` (string): Paragraph record identifier.
 - `paper` (string): Paper cluster identifier used for paper-clustered bootstrap resampling.
 - `set` (string): Benchmark cohort (`clean2026` or `pre2023`).
+- `in_pilot` (bool): `true` for the 98 records examined during pilot development (51 from 2026, 47 older), `false` for the 93 non-pilot records added for the main benchmark (86 from 2026, 7 older, across 57 papers).
 - `draft_words` (int): Word count of the GPT-6.1 Sol input draft.
-- `run1_words`, `run2_words` (object): Word counts of revised paragraphs keyed by training step (`0`, `50`, `72` for Run 1; `0`, `50`, `69` for Run 2). The equal-length check in `code/01_main_results.py` (Table 2, Panel C) keeps paragraphs within 5% of Step 0 supervised revision length (`|log(final / step_0)| <= log(1.05)`: 124 paragraphs in Run 1, 135 in Run 2).
+- `run1_words`, `run2_words` (object): Word counts of revised paragraphs keyed by training step (`0`, `50`, `72` for Run 1; `0`, `50`, `69` for Run 2). The equal-length check in `code/01_main_results.py` (Table 2, Panel C) keeps records within 5% of Step 0 supervised revision length (`|log(final / step_0)| <= log(1.05)`: 124 records in Run 1, 135 in Run 2).
 - `run1_numbers_kept`, `run2_numbers_kept` (object): Boolean indicator of whether every number in the draft is preserved in the revision, keyed by training step.
 
 ## `run1_verdicts.jsonl`, `run2_verdicts.jsonl` (2,292 rows each) & `baseline_verdicts.jsonl` (1,528 rows)

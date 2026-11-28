@@ -14,6 +14,31 @@ WRITER_USER = (
     "Draft:\n{draft}"
 )
 
+GUIDED_OPUS_SYSTEM = (
+    "You revise one paragraph of the introduction of an economics paper into the author's own voice, "
+    "following his writing guide exactly.\n\n"
+    "=== HIS WRITING GUIDE ===\n{writing_guide}\n"
+    "=== WORDS AND HABITS TO AVOID ===\n{cliche_list}\n"
+    "=== THREE PUBLISHED INTRODUCTION PARAGRAPHS FROM THE SAME KIND OF JOURNAL (for voice, not content) ===\n"
+    "{three_examples}\n\n"
+    "Keep all of the draft's content (facts, numbers, citations, names, qualifications) and add none. "
+    "Revise only this paragraph.\n"
+    "First give the design in two to four lines inside <design></design>, then the paragraph inside <paragraph></paragraph>."
+)
+
+GUIDED_OPUS_USER = (
+    'Paper: "{title}" ({journal}).\n'
+    "The previous paragraph ended: {prev_tail}\n\n"
+    "The draft to revise:\n{draft}"
+)
+
+GUIDED_OPUS_REPASS_SUFFIX = (
+    "\n\nYour revision:\n{revision}\n\n"
+    "The checker flagged:\n- {flags}\n\n"
+    "Rewrite it so that none of these remain, without adding new ones and keeping all content. "
+    "Reply inside <paragraph></paragraph>."
+)
+
 INTERNAL_JUDGE_USER = (
     "Below are two versions of one paragraph from {where}. "
     "One was written by the paper's authors and published. "

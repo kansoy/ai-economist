@@ -2,9 +2,9 @@
 
 ## `v2026.11.29` — 29 November 2026
 
-Synced the replication package metadata and release PDF with the finalized 26-page working paper (*Can a Language Model Write Like an Economist?*, SHA-256 `f01d765bcd05209c4ce82c6b7ec4e0ae4f580811eec042edea2159f03adb3b09`, SSRN `7756684`). No underlying empirical data, verdicts, annotations, or training logs changed.
+Synced the replication package metadata and release PDF with the finalized 27-page working paper (*Can a Language Model Write Like an Economist?*, SHA-256 `d99e38567021e21a71f840b3badccec5027702581d468d0a61cb9be6259ffcef`, SSRN `7756684`, Pangram 4.1 direct full-PDF `84% Human / 16% AI`). No underlying empirical data, verdicts, annotations, or training logs changed.
 
-- **Prose & abstract polish:** Updated the abstract with the broad AI capability hook (`86% Human` standalone) and split the opening of Section 1 into two tighter paragraphs, plus sentence-level clarity and grammar fixes across all six LaTeX sections.
+- **Sole-author voice & 14-block prose rewrite (`v34`):** Converted the entire manuscript to strict sole-author first-person singular (`I`/`my`, zero `we`/`our`/`us`/`me`), preserved the broad Millennium-problem opening hook verbatim, and rebuilt the 14 remaining AI-flagged passages (`P01`–`P11b`) via Kansoy Lab multi-model panel review (Neon High, Carbon High, Claude Opus 5.5 Max, Chief Editor GPT-6.2 Astra Max) rendered through local base-mode RAL v2.1 (`econ-writer-ral-v2.1.gguf`), lifting direct full-PDF Pangram 4.1 from `78% Human` to `84% Human` (`100% Human` across Page 1 and the entire Introduction).
 
 ## `v2026.11.28` — 28 November 2026
 

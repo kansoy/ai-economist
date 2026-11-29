@@ -1,13 +1,13 @@
 # Can a Language Model Write Like an Economist? — Replication Package
 
 [![Verify Replication](https://github.com/kansoy/ai-economist/actions/workflows/replicate.yml/badge.svg)](https://github.com/kansoy/ai-economist/actions/workflows/replicate.yml)
-[![Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF%20(30%20pp)-111111)](https://fatih.ai/ai_economist.pdf)
+[![Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF%20(29%20pp)-111111)](https://fatih.ai/ai_economist.pdf)
 [![Release](https://img.shields.io/badge/Release-v2026.11.29-4A4A4A)](https://github.com/kansoy/ai-economist/releases/tag/v2026.11.29)
 [![License: MIT](https://img.shields.io/badge/License-MIT-828282)](LICENSE)
 
-Replication code, training and evaluation scripts, and anonymised evaluation data for *Can a Language Model Write Like an Economist?* (Fatih Kansoy, University of Oxford, November 2026; revised 30-page working paper, 29 November 2026).
+Replication code, training and evaluation scripts, and anonymised evaluation data for *Can a Language Model Write Like an Economist?* (Fatih Kansoy, University of Oxford, November 2026; revised 29-page working paper, 29 November 2026).
 
-- **Working Paper (30 pages):** [fatih.ai/ai_economist.pdf](https://fatih.ai/ai_economist.pdf) · [SSRN `7756684`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7756684)
+- **Working Paper (29 pages):** [fatih.ai/ai_economist.pdf](https://fatih.ai/ai_economist.pdf) · [SSRN `7756684`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7756684)
 - **Research Summary:** [fatih.ai/research/ai_economist/](https://fatih.ai/research/ai_economist/)
 - **Project Page:** [fatih.ai/projects/ai-economist/](https://fatih.ai/projects/ai-economist/)
 - **Release Note:** [fatih.ai/news/2026-11-19-ai-economist/](https://fatih.ai/news/2026-11-19-ai-economist/)

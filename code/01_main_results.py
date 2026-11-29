@@ -59,11 +59,20 @@ def evaluate_run(metadata, verdicts, word_key, kept_key, final_step):
         draws.sort()
         return round(draws[int(0.025 * len(draws))], 1), round(draws[int(0.975 * len(draws)) - 1], 1)
 
+    pilot_papers = {row["paper"] for row in metadata.values() if row.get("in_pilot", False)}
     cohort_specs = (
         ("all", [item_id for item_id in metadata]),
         ("clean2026", [item_id for item_id, row in metadata.items() if row["set"] == "clean2026"]),
         ("pre2023", [item_id for item_id, row in metadata.items() if row["set"] == "pre2023"]),
         ("non_pilot_93", [item_id for item_id, row in metadata.items() if not row.get("in_pilot", False)]),
+        (
+            "non_pilot_new_papers_20",
+            [
+                item_id
+                for item_id, row in metadata.items()
+                if not row.get("in_pilot", False) and row["paper"] not in pilot_papers
+            ],
+        ),
         ("pilot_98", [item_id for item_id, row in metadata.items() if row.get("in_pilot", False)]),
         ("dedup_190", [item_id for item_id in metadata if item_id != "W3121758494_1996"]),
     )
@@ -221,7 +230,7 @@ def main():
 
     csv_rows = []
     for run_name, run_data in (("run_1", run1), ("run_2", run2)):
-        for cohort in ("clean2026", "pre2023", "all", "non_pilot_93", "dedup_190"):
+        for cohort in ("clean2026", "pre2023", "all", "non_pilot_93", "non_pilot_new_papers_20", "dedup_190"):
             cohort_data = run_data["cohorts"][cohort]
             if cohort in ("clean2026", "pre2023"):
                 judge_keys = ("gpt-6.1-sol", "claude-opus-5-5")
@@ -275,6 +284,7 @@ def main():
     for run_name, run_data in (("Run 1", run1), ("Run 2", run2)):
         overall = run_data["cohorts"]["all"]["judges"]["both"]
         np93 = run_data["cohorts"]["non_pilot_93"]["judges"]
+        np20 = run_data["cohorts"]["non_pilot_new_papers_20"]["judges"]["both"]
         dd190 = run_data["cohorts"]["dedup_190"]["judges"]["both"]
         eq = run_data["cohorts"]["all"]["equal_length"]
         print(
@@ -282,6 +292,7 @@ def main():
             f"change = {overall['change']:+.1f} ({overall['change_ci95'][0]:+.1f}, {overall['change_ci95'][1]:+.1f}); "
             f"non-pilot 93 = {np93['both']['change']:+.1f} ({np93['both']['change_ci95'][0]:+.1f}, {np93['both']['change_ci95'][1]:+.1f}) "
             f"[GPT {np93['gpt-6.1-sol']['change']:+.1f}, Opus {np93['claude-opus-5-5']['change']:+.1f}]; "
+            f"paper-disjoint 20 = {np20['step_0']}% -> {np20['final']}% ({np20['change']:+.1f}); "
             f"dedup 190 = {dd190['change']:+.1f} ({dd190['change_ci95'][0]:+.1f}, {dd190['change_ci95'][1]:+.1f}); "
             f"equal-length ({eq['paragraphs']}) = {eq['change']:+.1f} ({eq['change_ci95'][0]:+.1f}, {eq['change_ci95'][1]:+.1f}); "
             f"all rules met = {all(run_data['rules'].values())}"

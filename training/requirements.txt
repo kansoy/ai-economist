@@ -1,0 +1,15 @@
+# Training and API evaluation dependencies for scripts under training/.
+# Recovered from the archived November 2026 Colab notebook environment.
+# Exact minor/patch versions from that hosted runtime were not frozen into a
+# lockfile; minimum floors reflect the archived installation cell.
+# Offline table/figure replication (`python3 run_all.py`) uses only the root
+# requirements.txt (`matplotlib`, `numpy`).
+torch
+transformers>=4.51.0
+peft>=0.15.0
+bitsandbytes>=0.45.0
+accelerate>=1.4.0
+datasets>=3.2.0
+safetensors
+openai
+anthropic

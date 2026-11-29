@@ -22,6 +22,7 @@ def call_annotator_api(model, system_prompt, user_prompt):
             model=model,
             instructions=system_prompt,
             input=user_prompt,
+            reasoning={"effort": "low"},
             max_output_tokens=2048,
         )
         return response.output_text.strip()
@@ -33,6 +34,7 @@ def call_annotator_api(model, system_prompt, user_prompt):
             model=model,
             system=system_prompt,
             messages=[{"role": "user", "content": user_prompt}],
+            output_config={"effort": "low"},
             max_tokens=2048,
         )
         return response.content[0].text.strip()

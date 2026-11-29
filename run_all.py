@@ -49,11 +49,39 @@ def verify_outputs():
     assert main_res["run_2"]["cohorts"]["non_pilot_93"]["judges"]["both"]["change"] == 21.5
     assert main_res["run_2"]["cohorts"]["non_pilot_93"]["judges"]["gpt-6.1-sol"]["change"] == 29.6
     assert main_res["run_2"]["cohorts"]["non_pilot_93"]["judges"]["claude-opus-5-5"]["change"] == 13.4
+    assert main_res["run_1"]["cohorts"]["non_pilot_new_papers_20"]["paragraphs"] == 20
+    assert main_res["run_1"]["cohorts"]["non_pilot_new_papers_20"]["papers"] == 15
+    assert main_res["run_1"]["cohorts"]["non_pilot_new_papers_20"]["judges"]["both"]["step_0"] == 33.8
+    assert main_res["run_1"]["cohorts"]["non_pilot_new_papers_20"]["judges"]["both"]["final"] == 46.2
+    assert main_res["run_1"]["cohorts"]["non_pilot_new_papers_20"]["judges"]["both"]["change"] == 12.5
+    assert main_res["run_2"]["cohorts"]["non_pilot_new_papers_20"]["paragraphs"] == 20
+    assert main_res["run_2"]["cohorts"]["non_pilot_new_papers_20"]["papers"] == 15
+    assert main_res["run_2"]["cohorts"]["non_pilot_new_papers_20"]["judges"]["both"]["step_0"] == 25.0
+    assert main_res["run_2"]["cohorts"]["non_pilot_new_papers_20"]["judges"]["both"]["final"] == 55.0
+    assert main_res["run_2"]["cohorts"]["non_pilot_new_papers_20"]["judges"]["both"]["change"] == 30.0
+    assert main_res["run_1"]["cohorts"]["clean2026"]["numbers_kept_pct"]["final"] == 100.0
+    assert main_res["run_2"]["cohorts"]["clean2026"]["numbers_kept_pct"]["final"] == 100.0
+    assert main_res["run_1"]["cohorts"]["pre2023"]["numbers_kept_pct"]["step_0"] == 79.6
+    assert main_res["run_1"]["cohorts"]["pre2023"]["numbers_kept_pct"]["final"] == 85.2
+    assert main_res["run_2"]["cohorts"]["pre2023"]["numbers_kept_pct"]["step_0"] == 81.5
+    assert main_res["run_2"]["cohorts"]["pre2023"]["numbers_kept_pct"]["final"] == 90.7
     assert main_res["run_1"]["cohorts"]["dedup_190"]["paragraphs"] == 190
     assert main_res["run_1"]["cohorts"]["dedup_190"]["judges"]["both"]["change"] == 21.2
     assert main_res["run_2"]["cohorts"]["dedup_190"]["judges"]["both"]["change"] == 20.9
     assert all(main_res["run_1"]["rules"].values())
     assert all(main_res["run_2"]["rules"].values())
+
+    for fname, exp_steps, exp_last_upd, exp_upd_ema, exp_stop_ema, exp_hrs in (
+        ("training_log_run1.jsonl", 72, 57, 0.598, 0.632, 7.1),
+        ("training_log_run2.jsonl", 69, 54, 0.594, 0.542, 6.5),
+    ):
+        rows = [json.loads(line) for line in (ROOT / "data" / fname).read_text(encoding="utf-8").splitlines() if line.strip()]
+        assert len(rows) == exp_steps
+        last_upd = [row for row in rows if row.get("writer_updated")][-1]
+        assert last_upd["step"] == exp_last_upd
+        assert round(last_upd["judge_ema"], 3) == exp_upd_ema
+        assert round(rows[-1]["judge_ema"], 3) == exp_stop_ema
+        assert round(sum(row["sec"] for row in rows) / 3600.0, 1) == exp_hrs
 
     fidelity = json.loads((tables / "content_fidelity.json").read_text(encoding="utf-8"))
     assert fidelity["missing_annotations"] == 0

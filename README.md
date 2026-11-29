@@ -2,10 +2,10 @@
 
 [![Verify Replication](https://github.com/kansoy/ai-economist/actions/workflows/replicate.yml/badge.svg)](https://github.com/kansoy/ai-economist/actions/workflows/replicate.yml)
 [![Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF%20(26%20pp)-111111)](https://fatih.ai/ai_economist.pdf)
-[![Release](https://img.shields.io/badge/Release-v2026.11.28-4A4A4A)](https://github.com/kansoy/ai-economist/releases/tag/v2026.11.28)
+[![Release](https://img.shields.io/badge/Release-v2026.11.29-4A4A4A)](https://github.com/kansoy/ai-economist/releases/tag/v2026.11.29)
 [![License: MIT](https://img.shields.io/badge/License-MIT-828282)](LICENSE)
 
-Replication code, training and evaluation scripts, and anonymised evaluation data for *Can a Language Model Write Like an Economist?* (Fatih Kansoy, University of Oxford, November 2026; revised 26-page working paper, 28 November 2026).
+Replication code, training and evaluation scripts, and anonymised evaluation data for *Can a Language Model Write Like an Economist?* (Fatih Kansoy, University of Oxford, November 2026; revised 26-page working paper, 29 November 2026).
 
 - **Working Paper (26 pages):** [fatih.ai/ai_economist.pdf](https://fatih.ai/ai_economist.pdf) · [SSRN `7756684`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7756684)
 - **Research Summary:** [fatih.ai/research/ai_economist/](https://fatih.ai/research/ai_economist/)
@@ -14,7 +14,7 @@ Replication code, training and evaluation scripts, and anonymised evaluation dat
 
 ## Abstract
 
-In a blind comparison GPT-6.1 Sol identified economists' paragraphs in 119 of 120 showings against guided revisions by Claude Opus 5.5, which had been given a writing guide and examples. Smooth writing does not mask the machine. We fine-tune an open 31B model on one GPU on 5,267 pre-2023 draft-author pairs without written style rules, and train it adversarially against a co-trained judge using a length-adjusted reward. Across two Stage 2 runs on 191 records this improves outside authorship attribution above supervised fine-tuning by 21.1 and 20.8 percentage points with matching gains on the 93 non-pilot records and length-restricted subsets. Final revisions pass as the authors' own text on 2026 working papers in 70.8 and 68.2 per cent of showings under GPT-6.1 Sol and 55.8 and 54.4 per cent under Claude Opus 5.5 as judge (with confidence intervals overlapping chance) while no version exceeds 50 per cent on pre-2023 papers. Blind annotators also flag major content changes more frequently for trained writers than for guided Opus so authors must verify that revisions preserve meaning.
+Writing in a smooth style is now a solved problem. Language models can produce text in the sort of smooth academic prose we all admire. But such writing does not yet pass as the work of a particular economist. Even though Claude Opus 5.5 was given both a style guide and examples from published papers, when asked to choose between an original paragraph by an economist and our revision of it with Claude Opus 5.5, GPT-6.1 Sol (as blind judge) chose the original in 119 out of 120 showings. Instead of trying to write down rules about what makes a good written style, we adopt the strategy of fine-tuning an open language model (31B parameters), training it on one GPU and only 5,267 pre-2023 draft-author pairs. We further train the model adversarially against a co-trained judge using a reward adjusted for text length. Across two Stage 2 runs on 191 records, our adversarial training yields higher outside attribution than supervised fine-tuning by 21.1 and 20.8 percentage points, and corresponding increases on 93 non-pilot records and subsets with restrictions on length. Finally, we find that 70.8 and 68.2 per cent of final revisions in 2026 working papers are indistinguishable from being written by the authors under GPT-6.1 Sol and 55.8 and 54.4 per cent (with intervals overlapping 50 per cent) under Claude Opus 5.5. However, no version yields more than 50 per cent outside attribution for pre-2023 papers. We also find that the proportion of major content changes flagged by blind annotators is higher for trained writers than for Claude Opus 5.5 given a writing guide, so users should verify that revisions preserve meaning.
 
 ## Headline Results
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## `v2026.11.29` — 29 November 2026
+
+Synced the replication package metadata and release PDF with the finalized 26-page working paper (*Can a Language Model Write Like an Economist?*, SHA-256 `32fcba7d5de14c9e67424977bbb39f892e4f5da69372eea8625b4d95de014b4b`, SSRN `7756684`, Pangram 4.1 direct full-PDF `79% Human / 21% AI`). No underlying empirical data, verdicts, annotations, or training logs changed.
+
+- **Prose & abstract polish:** Updated the abstract (100% Human Written on Pangram 4.1) and split the opening of Section 1 into two shorter paragraphs with a broader AI capability hook (`91% Human`), plus fixed sentence-level grammar and punctuation across all six LaTeX sections.
+
 ## `v2026.11.28` — 28 November 2026
 
 Synced the replication package with the 26-page pre-submission working paper (*Can a Language Model Write Like an Economist?*, SHA-256 `9eeb725f6ace4d64007cedd261e94ef20ff003d66cee3cea654e284d2b8e39d3`, SSRN `7756684`, Pangram 4.1 direct full-PDF `78% Human / 22% AI`). No underlying model verdicts, annotations, or training logs changed.

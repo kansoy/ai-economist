@@ -23,7 +23,7 @@ Pairwise outside-judge verdicts across both display orders (191 paragraphs × 2 
 - `raw` (string): Truncated raw model response (`raw[:30]`), normally the single letter `A` or `B`.
 
 ## `run1_summary.jsonl`, `run2_summary.jsonl` (12 rows each) & `baseline_summary.jsonl` (8 rows)
-Cohort-level summary statistics per judge and step/condition used directly by Figure 2 and for the archived 2,000-draw final-level bootstrap intervals quoted in the manuscript text.
+Cohort-level summary statistics per judge and step/condition used directly by Figure 1 and for the archived 2,000-draw final-level bootstrap intervals quoted in the manuscript text.
 - `step` / `cond`, `judge`, `set`: Group identifiers.
 - `fooled`, `n`, `rate`, `ci95`: Count taken for authors, total showings, percentage rate (`0–100`), and 95% paper-clustered bootstrap interval (percentage scale, 2,000 paper-clustered draws).
 - `numbers_kept`, `paragraphs`, `papers`, `len_ratio`, `unanswered`: Number retention count, paragraph count, unique paper count, mean revision-to-draft word ratio (fractional ratio around `1.0`), and unanswered count.
@@ -48,7 +48,7 @@ Anonymised answers from 23 human readers evaluating pairs drawn from 24 of the 2
 - `completed` (int): `1` if the reader completed all five pairs, `0` otherwise.
 
 ## `training_log_run1.jsonl` (72 rows) & `training_log_run2.jsonl` (69 rows)
-Per-step training diagnostics from both adversarial runs used in Figure A1.
+Per-step training diagnostics from both adversarial runs used in Figure A2.
 - `step` (int): Adversarial training step.
 - `warmup`, `paused`, `judge_trained`, `writer_updated` (bool): Step control flags.
 - `judge_acc`, `judge_ema`, `judge_loss` (float): Step accuracy (fraction `0–1`), exponential moving mean accuracy (weight 0.9, fraction `0–1`), and judge training loss.
@@ -57,7 +57,7 @@ Per-step training diagnostics from both adversarial runs used in Figure A1.
 ## Units in Generated Outputs (`output/tables/`)
 - `main_results.json`, `baselines.csv`, `table2_main.csv`: Attribution levels, paired gains, confidence intervals, and number-preservation shares are stored on a **percentage scale (`0–100`)**; `length_ratio` (`step_0`, `final`) is a **word-count ratio** around `1.0`, while `pct_change` is a percentage. Note that `main_results.json` recomputes `final_ci95` with 4,000 paper-clustered draws, whereas the prose quotes the archived 2,000-draw `ci95` values from `run1_summary.jsonl` and `run2_summary.jsonl`; Table 2 displays the 4,000-draw paired-gain intervals.
 - `content_fidelity.json`, `tableA2_fidelity.csv`, `tableA2_joint.csv`: Major-flag shares, category shares, differences, joint outcomes, and 95% intervals are stored on a **percentage scale (`0–100`)**.
-- `reading_test.json`: `lo`, `hi`, and `pooled_diff` (`point`, `lo`, `hi`) are stored as **fractions (`0–1`)** (multiplied by 100 in the paper and Figure A2); `k` and `n` are integer counts.
+- `reading_test.json`: `lo`, `hi`, and `pooled_diff` (`point`, `lo`, `hi`) are stored as **fractions (`0–1`)** (multiplied by 100 in the paper and Figure A3); `k` and `n` are integer counts.
 
 ## Non-Redistributable Inputs Expected by `training/` Scripts
 The scripts under `training/` operate on third-party paper paragraphs that cannot be redistributed in this repository. Users running those scripts on their own corpus should supply UTF-8 JSONL (or JSON map) files matching the schemas below:

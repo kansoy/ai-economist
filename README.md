@@ -18,7 +18,7 @@ Artificial intelligence (AI) now can solve Millennium mathematical problems, wri
 
 ## Headline Results
 
-![Figure 2: Share of showings in which outside frontier judges take each version for the authors' paragraph across 2026 working papers and 1999–2022 papers](assets/fig2_attribution.png)
+![Figure 1: Share of showings in which outside frontier judges take each version for the authors' paragraph across 2026 working papers and 1999–2022 papers](assets/fig2_attribution.png)
 
 All estimates below are reproduced verbatim by `python3 run_all.py` from `data/`:
 
@@ -90,12 +90,12 @@ Re-running GPU training requires a single 80 GB CUDA GPU (`google/gemma-4-31B-it
 ├── .github/workflows/
 │   └── replicate.yml           # Continuous replication CI on Ubuntu / Python 3.12
 ├── assets/
-│   └── fig2_attribution.png    # Preview of Figure 2 rendered from code/04_figures.py
+│   └── fig2_attribution.png    # Preview of Figure 1 rendered from code/04_figures.py
 ├── code/
 │   ├── 01_main_results.py      # Baselines, Table 2, equal-length subset, 5 decision rules
 │   ├── 02_content_fidelity.py  # Table A2 (Panel A, differences, Panel B joint outcomes)
 │   ├── 03_reading_test.py      # Human reading-test estimates and reader-clustered CIs
-│   └── 04_figures.py           # Figures 2, A1, and A2 (vector PDF + 300-DPI PNG)
+│   └── 04_figures.py           # Figures 1, A2, and A3 (vector PDF + 300-DPI PNG)
 ├── data/
 │   ├── test_metadata.jsonl
 │   ├── run1_verdicts.jsonl
@@ -124,13 +124,13 @@ Re-running GPU training requires a single 80 GB CUDA GPU (`google/gemma-4-31B-it
 
 | Paper Exhibit | Script | Output File |
 |---|---|---|
-| Baselines (Section 4 & Figure 2: GPT draft and guided Opus) | `code/01_main_results.py` | `output/tables/baselines.csv`, `output/tables/main_results.json` |
+| Baselines (Section 4 & Figure 1: GPT draft and guided Opus) | `code/01_main_results.py` | `output/tables/baselines.csv`, `output/tables/main_results.json` |
 | Table 2 (Outside judges before and after adversarial training, including Panel C equal-length subset within 5% of Step 0 supervised revision length) | `code/01_main_results.py` | `output/tables/table2_main.csv`, `output/tables/main_results.json` |
 | Table A2 (Content fidelity of each version against its draft, Panel A differences, and Panel B joint outcomes using Run 1 supervised writer as baseline) | `code/02_content_fidelity.py` | `output/tables/tableA2_fidelity.csv`, `output/tables/tableA2_joint.csv`, `output/tables/content_fidelity.json` |
-| Reading test statistics (Section 4 & Figure A2; 23 readers, 95 answers as of 17 November 2026) | `code/03_reading_test.py` | `output/tables/reading_test.json` |
-| Figure 2 (How often each version is taken for the authors' paragraph) | `code/04_figures.py` | `output/figures/fig2_attribution.pdf`, `.png` |
-| Figure A1 (Training dynamics in the two runs) | `code/04_figures.py` | `output/figures/figA1_training.pdf`, `.png` |
-| Figure A2 (Readers choosing the human paragraph) | `code/04_figures.py` | `output/figures/figA2_readers.pdf`, `.png` |
+| Reading test statistics (Section 4 & Figure A3; 23 readers, 95 answers as of 17 November 2026) | `code/03_reading_test.py` | `output/tables/reading_test.json` |
+| Figure 1 (How often each version is taken for the authors' paragraph) | `code/04_figures.py` | `output/figures/fig2_attribution.pdf`, `.png` |
+| Figure A2 (Training dynamics in the two runs) | `code/04_figures.py` | `output/figures/figA1_training.pdf`, `.png` |
+| Figure A3 (Readers choosing the human paragraph) | `code/04_figures.py` | `output/figures/figA2_readers.pdf`, `.png` |
 
 ## Data Availability Note
 

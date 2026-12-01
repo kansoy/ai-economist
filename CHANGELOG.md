@@ -1,5 +1,11 @@
 # Changelog
 
+## `v2026.12.01` — 1 December 2026
+
+Synced the replication package with the 31-page revised working paper (*Can a Language Model Write Like an Economist?*, `v40`, `ecofin.sty`, SHA-256 `1ecd32525a6ca15251120be35492110c6f07768cef9e03d60842a241f7e65473`, SSRN `7756684`, JEL `A14, C45, C88, D82`). No underlying empirical data, verdicts, annotations, or training logs changed.
+
+- **Full-manuscript prose revision & editorial quality pass (`v40`):** Promoted the revised 31-page manuscript (`18` pp. main text + references and `13` pp. Online Appendix; *REStat* Short Paper body word count `6,227` words under the `6,400`-word cap) featuring the author's verbatim Abstract and Introduction paragraphs 1–3, added Results subsections for readability, expanded five primary-verified literature references with URL-free inline bibliography formatting, reconciled fidelity-protocol wording against `code/fidelity_analysis.py`, and revised the remaining sections with the local trained prose model.
+
 ## `v2026.11.29` — 29 November 2026
 
 Synced the replication package, code, documentation, and release PDF with the finalized 29-page working paper (`v38`, *Can a Language Model Write Like an Economist?*, SHA-256 `8cf51f2b5493d5ec2b9f949bf385bcca79342ee1799ecfae8a8c694b0453c1f0`, SSRN `7756684`, JEL `A14, C45, C88, D82`). No underlying empirical data, verdicts, annotations, or training logs changed.

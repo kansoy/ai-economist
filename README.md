@@ -1,20 +1,20 @@
 # Can a Language Model Write Like an Economist? — Replication Package
 
 [![Verify Replication](https://github.com/kansoy/ai-economist/actions/workflows/replicate.yml/badge.svg)](https://github.com/kansoy/ai-economist/actions/workflows/replicate.yml)
-[![Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF%20(29%20pp)-111111)](https://fatih.ai/ai_economist.pdf)
-[![Release](https://img.shields.io/badge/Release-v2026.11.29-4A4A4A)](https://github.com/kansoy/ai-economist/releases/tag/v2026.11.29)
+[![Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF%20(31%20pp)-111111)](https://fatih.ai/ai_economist.pdf)
+[![Release](https://img.shields.io/badge/Release-v2026.12.01-4A4A4A)](https://github.com/kansoy/ai-economist/releases/tag/v2026.12.01)
 [![License: MIT](https://img.shields.io/badge/License-MIT-828282)](LICENSE)
 
-Replication code, training and evaluation scripts, and anonymised evaluation data for *Can a Language Model Write Like an Economist?* (Fatih Kansoy, University of Oxford, November 2026; revised 29-page working paper, 29 November 2026).
+Replication code, training and evaluation scripts, and anonymised evaluation data for *Can a Language Model Write Like an Economist?* (Fatih Kansoy, University of Oxford, November 2026; revised 31-page working paper, 1 December 2026).
 
-- **Working Paper (29 pages):** [fatih.ai/ai_economist.pdf](https://fatih.ai/ai_economist.pdf) · [SSRN `7756684`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7756684)
+- **Working Paper (31 pages):** [fatih.ai/ai_economist.pdf](https://fatih.ai/ai_economist.pdf) · [SSRN `7756684`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7756684)
 - **Research Summary:** [fatih.ai/research/ai_economist/](https://fatih.ai/research/ai_economist/)
 - **Project Page:** [fatih.ai/projects/ai-economist/](https://fatih.ai/projects/ai-economist/)
 - **Release Note:** [fatih.ai/news/2026-11-19-ai-economist/](https://fatih.ai/news/2026-11-19-ai-economist/)
 
 ## Abstract
 
-Frontier large language models now can solve Millennium mathematical problems, write thousand-line code without mistakes, and draft fluent prose in seconds. Yet guided Claude Opus 5.5 still lost to economists in 119 of 120 blind tests. I ask whether an open model can learn economists' prose directly from examples instead of rules and keep factual claims intact. I fine-tune a 31-billion-parameter model on one GPU using 5,267 pre-2023 draft-author pairs and then train it adversarially against a co-trained judge. Across 191 test paragraphs in two runs, adversarial training adds 21.1 and 20.8 percentage points of blind attribution over supervised fine-tuning. On 2026 working papers, final revisions reach 68.2 to 70.8 per cent under the drafting model GPT-6.1 Sol and 54.4 to 55.8 per cent under Claude Opus 5.5. Pre-2023 papers stay below 50 per cent. Trained writers also change factual claims more often than guided Opus, so authors must still check meaning.
+Artificial intelligence (AI) now can solve Millennium mathematical problems, write thousand-line code without mistakes, and write fluent philosophical texts in seconds. However, whether AI or simply large language models (LLMs) can write academic papers and referee reports like an economist remains unclear. In this research, I show that prompting alone fails to make LLMs write like economists. Even with an economics writing guide and published examples, Claude Opus 5.5 (one of the most advanced LLMs at the time) lost 119 of 120 blind comparisons against economists. After that, I train (fine-tune) with a 31-billion-parameter open-weighs model of Google's Gemma 4 on 5,267 pre-2023 draft-author pairs and train it against an adversarial judge. Both models (ChatGPT and Claude) and human readers then could not distinguish revisions of 2026 working papers from economists' own writing. Hence, as of November 2026, prompting still cannot make language models write like economists. However, modest training allows even a compact open model to match recent economics writing.
 
 ## Headline Results
 

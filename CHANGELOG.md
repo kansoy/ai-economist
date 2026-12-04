@@ -1,5 +1,11 @@
 # Changelog
 
+## `v2026.12.04` — 4 December 2026
+
+Synced the replication package with the 35-page V2 working paper (*Can a Language Model Write Like an Economist?*, `ecofin.sty`, SHA-256 `5452d9ab924717e298e208641bf4d837dbf8831693a2410b392728693204dd25`, SSRN `7756684`, JEL `A14, C45, C88, D82`). No underlying empirical data, verdicts, annotations, or training logs changed.
+
+- **V2 manuscript restructure, Table 3 promotion & editorial audit:** Promoted the 35-page V2 manuscript (`17` pp. main text + references in the combined working paper; `19` pp. 11pt / `27` pp. 12pt double-spaced *REStat* Short Paper submission PDF; `18` pp. Online Appendix; `6,159`-word body under the `6,200`-word 4-exhibit *REStat* Short Paper cap), featuring a tightened 99-word Abstract, promoted Content Fidelity **Table 3** into the main paper alongside `Table 1`, `Figure 1`, and `Table 2`, clarified mechanism and claim-verification discussion across Sections 1–4, and completed two independent editorial/statistical audit passes.
+
 ## `v2026.12.01` — 1 December 2026
 
 Synced the replication package with the 31-page revised working paper (*Can a Language Model Write Like an Economist?*, `v40`, `ecofin.sty`, SHA-256 `1ecd32525a6ca15251120be35492110c6f07768cef9e03d60842a241f7e65473`, SSRN `7756684`, JEL `A14, C45, C88, D82`). No underlying empirical data, verdicts, annotations, or training logs changed.

@@ -1,20 +1,20 @@
 # Can a Language Model Write Like an Economist? — Replication Package
 
 [![Verify Replication](https://github.com/kansoy/ai-economist/actions/workflows/replicate.yml/badge.svg)](https://github.com/kansoy/ai-economist/actions/workflows/replicate.yml)
-[![Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF%20(31%20pp)-111111)](https://fatih.ai/ai_economist.pdf)
-[![Release](https://img.shields.io/badge/Release-v2026.12.01-4A4A4A)](https://github.com/kansoy/ai-economist/releases/tag/v2026.12.01)
+[![Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF%20(35%20pp)-111111)](https://fatih.ai/ai_economist.pdf)
+[![Release](https://img.shields.io/badge/Release-v2026.12.04-4A4A4A)](https://github.com/kansoy/ai-economist/releases/tag/v2026.12.04)
 [![License: MIT](https://img.shields.io/badge/License-MIT-828282)](LICENSE)
 
-Replication code, training and evaluation scripts, and anonymised evaluation data for *Can a Language Model Write Like an Economist?* (Fatih Kansoy, University of Oxford, November 2026; revised 31-page working paper, 1 December 2026).
+Replication code, training and evaluation scripts, and anonymised evaluation data for *Can a Language Model Write Like an Economist?* (Fatih Kansoy, University of Oxford, November 2026; revised 35-page working paper, 4 December 2026).
 
-- **Working Paper (31 pages):** [fatih.ai/ai_economist.pdf](https://fatih.ai/ai_economist.pdf) · [SSRN `7756684`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7756684)
+- **Working Paper (35 pages):** [fatih.ai/ai_economist.pdf](https://fatih.ai/ai_economist.pdf) · [SSRN `7756684`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7756684)
 - **Research Summary:** [fatih.ai/research/ai_economist/](https://fatih.ai/research/ai_economist/)
 - **Project Page:** [fatih.ai/projects/ai-economist/](https://fatih.ai/projects/ai-economist/)
 - **Release Note:** [fatih.ai/news/2026-11-19-ai-economist/](https://fatih.ai/news/2026-11-19-ai-economist/)
 
 ## Abstract
 
-Artificial intelligence (AI) now can solve Millennium mathematical problems, write thousand-line code without mistakes, and write fluent philosophical texts in seconds. However, whether AI or simply large language models (LLMs) can write academic papers and referee reports like an economist remains unclear. In this research, I show that prompting alone fails to make LLMs write like economists. Even with an economics writing guide and published examples, Claude Opus 5.5 (one of the most advanced LLMs at the time) lost 119 of 120 blind comparisons against economists. After that, I train (fine-tune) with a 31-billion-parameter open-weighs model of Google's Gemma 4 on 5,267 pre-2023 draft-author pairs and train it against an adversarial judge. Both models (ChatGPT and Claude) and human readers then could not distinguish revisions of 2026 working papers from economists' own writing. Hence, as of November 2026, prompting still cannot make language models write like economists. However, modest training allows even a compact open model to match recent economics writing.
+I test whether language models rewrite fixed economics introduction drafts in the authors' voice without changing claims. Guided Claude Opus 5.5 gets 8 to 21 per cent attribution on 137 paragraphs from NBER papers released in 2026 across two frontier judges. I fine-tune 31-billion-parameter Gemma 4 on 5,267 AI drafts paired with pre-2023 originals and train adversarially to reach 54 to 71 per cent on 2026 drafts and 25 to 32 per cent on 54 recall-screened pre-2023 records in 20.5 A100 hours (excluding pilots). Counting major flags as failures leaves 14 to 19 points of run 1's 21-point gain.
 
 ## Headline Results
 
@@ -93,7 +93,7 @@ Re-running GPU training requires a single 80 GB CUDA GPU (`google/gemma-4-31B-it
 │   └── fig2_attribution.png    # Preview of Figure 1 rendered from code/04_figures.py
 ├── code/
 │   ├── 01_main_results.py      # Baselines, Table 2, equal-length subset, 5 decision rules
-│   ├── 02_content_fidelity.py  # Table A2 (Panel A, differences, Panel B joint outcomes)
+│   ├── 02_content_fidelity.py  # Table 3 / Online Appendix C (Panel A rates, differences, joint outcomes)
 │   ├── 03_reading_test.py      # Human reading-test estimates and reader-clustered CIs
 │   └── 04_figures.py           # Figures 1, A2, and A3 (vector PDF + 300-DPI PNG)
 ├── data/
@@ -124,10 +124,10 @@ Re-running GPU training requires a single 80 GB CUDA GPU (`google/gemma-4-31B-it
 
 | Paper Exhibit | Script | Output File |
 |---|---|---|
-| Baselines (Section 4 & Figure 1: GPT draft and guided Opus) | `code/01_main_results.py` | `output/tables/baselines.csv`, `output/tables/main_results.json` |
+| Baselines (Section 3 & Figure 1: GPT draft and guided Opus) | `code/01_main_results.py` | `output/tables/baselines.csv`, `output/tables/main_results.json` |
 | Table 2 (Outside judges before and after adversarial training, including Panel C equal-length subset within 5% of Step 0 supervised revision length) | `code/01_main_results.py` | `output/tables/table2_main.csv`, `output/tables/main_results.json` |
-| Table A2 (Content fidelity of each version against its draft, Panel A differences, and Panel B joint outcomes using Run 1 supervised writer as baseline) | `code/02_content_fidelity.py` | `output/tables/tableA2_fidelity.csv`, `output/tables/tableA2_joint.csv`, `output/tables/content_fidelity.json` |
-| Reading test statistics (Section 4 & Figure A3; 23 readers, 95 answers as of 17 November 2026) | `code/03_reading_test.py` | `output/tables/reading_test.json` |
+| Table 3 & Online Appendix C (Content fidelity of each version against its draft, Panel A major-flag rates, Panel B differences, and Panel C joint outcomes using Run 1 supervised writer as baseline) | `code/02_content_fidelity.py` | `output/tables/tableA2_fidelity.csv`, `output/tables/tableA2_joint.csv`, `output/tables/content_fidelity.json` |
+| Reading test statistics (Section 3 & Figure A3; 23 readers, 95 answers as of 17 November 2026) | `code/03_reading_test.py` | `output/tables/reading_test.json` |
 | Figure 1 (How often each version is taken for the authors' paragraph) | `code/04_figures.py` | `output/figures/fig2_attribution.pdf`, `.png` |
 | Figure A2 (Training dynamics in the two runs) | `code/04_figures.py` | `output/figures/figA1_training.pdf`, `.png` |
 | Figure A3 (Readers choosing the human paragraph) | `code/04_figures.py` | `output/figures/figA2_readers.pdf`, `.png` |
